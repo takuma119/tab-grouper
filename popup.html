@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --divider: #e5e7eb;
+      --surface: #f6f8fa;
+      --surface-hover: #eef1f4;
+      --chip-bg: #f3f4f6;
+      --chip-border: #e5e7eb;
+      --badge-bg: #eef6ff;
+      --badge-text: #0969da;
+      --accent: #0078d4;
+      --accent-hover: #106ebe;
+      --status-text: #0969da;
+      --danger-bg: #fff5f5;
+      --danger-border: #f1aeb5;
+      --danger-text: #cf222e;
+      --success-text: #1a7f37;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark {
+      --bg: #0d1117;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --divider: #21262d;
+      --surface: #161b22;
+      --surface-hover: #21262d;
+      --chip-bg: #161b22;
+      --chip-border: #30363d;
+      --badge-bg: rgba(56, 139, 253, 0.15);
+      --badge-text: #58a6ff;
+      --accent: #1f6feb;
+      --accent-hover: #388bfd;
+      --status-text: #58a6ff;
+      --danger-bg: rgba(248, 81, 73, 0.12);
+      --danger-border: rgba(248, 81, 73, 0.4);
+      --danger-text: #ff7b72;
+      --success-text: #3fb950;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      width: 326px;
+      margin: 0;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge {
+      font-size: 10px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .top-switches {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mini-btn {
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .mini-btn:hover {
+      background: var(--surface-hover);
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .primary-btn:hover { background: var(--accent-hover); }
+    .primary-btn:disabled { opacity: 0.6; cursor: default; }
+    .sub-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .secondary-btn {
+      flex: 1;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .secondary-btn:hover { background: var(--surface-hover); }
+    .danger-btn {
+      flex: 1;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .danger-btn:hover {
+      background: var(--danger-text);
+      color: #ffffff;
+      border-color: var(--danger-text);
+    }
+    .shortcut-hint {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+    kbd {
+      background: var(--chip-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-size: 10px;
+      font-family: monospace;
+    }
+    #actionStatus {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--status-text);
+      text-align: center;
+      min-height: 16px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--divider);
+      margin: 11px 0;
+    }
+    .setting-row {
+      margin-bottom: 12px;
+    }
+    .toggle-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-setting .toggle-label {
+      font-size: 12px;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .setting-desc {
+      margin: 3px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .sub-setting {
+      padding-left: 10px;
+      border-left: 2px solid var(--divider);
+    }
+    .sub-setting.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .domain-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .domain-form input {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      outline: none;
+    }
+    .domain-form input::placeholder {
+      color: var(--muted);
+    }
+    .domain-form input:focus { border-color: var(--accent); }
+    .add-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--surface-hover); }
+    .domain-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      max-height: 80px;
+      overflow-y: auto;
+    }
+    .domain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+    .domain-chip button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .domain-chip button:hover { color: var(--danger-text); }
+    .save-toast {
+      font-size: 11px;
+      color: var(--success-text);
+      text-align: right;
+      min-height: 15px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <h1 id="appTitle">Smart Tab Grouper</h1>
+      <span class="badge">Light</span>
+    </div>
+    <div class="top-switches">
+      <button type="button" id="themeToggleBtn" class="mini-btn" title="Theme"></button>
+      <button type="button" id="langToggleBtn" class="mini-btn" title="Language"></button>
+    </div>
+  </div>
+
+  <button id="groupSimilarBtn" class="primary-btn"></button>
+
+  <div class="sub-actions">
+    <button id="ungroupAllBtn" class="secondary-btn"></button>
+    <button id="closeGroupBtn" class="danger-btn"></button>
+  </div>
+  <div class="shortcut-hint" id="shortcutHint"></div>
+
+  <div id="actionStatus"></div>
+
+  <hr>
+
+  <div class="setting-row">
+    <label class="toggle-label">
+      <span id="autoGroupLabel"></span>
+      <input type="checkbox" id="autoGroupToggle">
+    </label>
+    <p class="setting-desc" id="autoGroupDesc"></p>
+  </div>
+
+  <div class="setting-row sub-setting" id="taskGroupRow">
+    <label class="toggle-label">
+      <span id="taskGroupLabel"></span>
+      <input type="checkbox" id="taskGroupToggle">
+    </label>
+    <p class="setting-desc" id="taskGroupDesc"></p>
+  </div>
+
+  <div class="setting-row sub-setting" id="restoreTopicRow">
+    <label class="toggle-label">
+      <span id="restoreTopicLabel"></span>
+      <input type="checkbox" id="restoreTopicToggle">
+    </label>
+    <p class="setting-desc" id="restoreTopicDesc"></p>
+  </div>
+
+  <div class="setting-row sub-setting" id="newTabJoinRow">
+    <label class="toggle-label">
+      <span id="newTabJoinLabel"></span>
+      <input type="checkbox" id="newTabJoinToggle">
+    </label>
+    <p class="setting-desc" id="newTabJoinDesc"></p>
+  </div>
+
+  <div class="setting-row sub-setting" id="freeSiteGroupRow">
+    <label class="toggle-label">
+      <span id="freeSiteGroupLabel"></span>
+      <input type="checkbox" id="freeSiteGroupToggle">
+    </label>
+    <p class="setting-desc" id="freeSiteGroupDesc"></p>
+  </div>
+
+  <div class="setting-row" style="margin-bottom: 4px;">
+    <div class="slider-header">
+      <span id="excludeDomainsLabel"></span>
+    </div>
+    <div class="domain-form">
+      <input type="text" id="domainInput">
+      <button id="addDomainBtn" class="add-btn"></button>
+    </div>
+    <div id="domainList" class="domain-list"></div>
+  </div>
+
+  <div id="saveToast" class="save-toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
